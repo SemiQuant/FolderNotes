@@ -2,6 +2,8 @@
 
 A small macOS menu bar app that shows your own description of a folder when you rest the mouse on it in Finder.
 
+![Drag a folder in, type a description, then hover over it in Finder](docs/demo.gif)
+
 ## Use
 
 1. Click the speech-bubble icon in the menu bar and choose **Edit Descriptions…**.

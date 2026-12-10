@@ -8,6 +8,7 @@ struct EditorView: View {
     @State private var dropTargeted = false
     @State private var search = ""
     @State private var trusted = Permissions.trusted
+    @FocusState private var editingDescription: Bool
     private let poll = Timer.publish(every: 1.5, on: .main, in: .common).autoconnect()
 
     var body: some View {
@@ -74,6 +75,7 @@ struct EditorView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Description").font(.subheadline).foregroundStyle(.secondary)
             TextEditor(text: $draft)
+                .focused($editingDescription)
                 .font(.body)
                 .frame(height: 90)
                 .scrollContentBackground(.hidden)
@@ -138,6 +140,8 @@ struct EditorView: View {
     private func select(_ url: URL) {
         folder = url
         draft = store.note(for: url)?.text ?? ""
+        NSApp.activate(ignoringOtherApps: true)
+        DispatchQueue.main.async { editingDescription = true }
     }
 
     private func chooseFolder() {
